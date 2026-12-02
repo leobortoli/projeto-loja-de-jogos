@@ -7,3 +7,37 @@ C:\Users\Home\OneDrive\Área de Trabalho\game-store\projeto-loja-de-jogos\backen
 C:\Users\Home\OneDrive\Área de Trabalho\game-store\projeto-loja-de-jogos\backend-cs\obj\Debug\net10.0\BackendCs.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\Home\OneDrive\Área de Trabalho\game-store\projeto-loja-de-jogos\backend-cs\obj\Debug\net10.0\BackendCs.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\Home\OneDrive\Área de Trabalho\game-store\projeto-loja-de-jogos\backend-cs\obj\Debug\net10.0\BackendCs.sourcelink.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\appsettings.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\BackendCs.staticwebassets.endpoints.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\BackendCs.exe
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\BackendCs.deps.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\BackendCs.runtimeconfig.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\BackendCs.dll
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\BackendCs.pdb
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\bin\Debug\net10.0\Microsoft.OpenApi.dll
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.csproj.AssemblyReference.cache
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.AssemblyInfoInputs.cache
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.AssemblyInfo.cs
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.csproj.CoreCompileInputs.cache
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.sourcelink.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\scopedcss\bundle\BackendCs.styles.css
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.csproj.Up2Date
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.dll
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\refint\BackendCs.dll
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.pdb
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\BackendCs.genruntimeconfig.cache
+C:\Users\Rodrigo\Documents\projeto-bda\backend-cs\obj\Debug\net10.0\ref\BackendCs.dll

@@ -1,10 +1,18 @@
-# === Segurança / Segredos ===
+# Senhas e variáveis de ambiente (MongoDB Atlas)
 .env
-*.pem
-*.key
+*.env
 
-# === Ambientes Virtuais Python ===
-venv/
-.venv/
-env/
-ENV/
+# C# / .NET (arquivos gerados na compilação)
+bin/
+obj/
+
+# Python (cache)
+__pycache__/
+*.py[cod]
+
+# Node / React (dependências e build)
+node_modules/
+dist/
+
+# Configurações locais do VS Code
+.vscode/

@@ -1,26 +1,20 @@
-from fastapi import FastAPI, HTTPException
-from motor.motor_asyncio import AsyncIOMotorClient
-from pydantic import BaseModel
-from pymongo import MongoClient
-import os
-from dotenv import load_dotenv
+from typing import Any, Dict, Optional
+from pydantic import BaseModel, Field
 
-app = FastAPI()
 
-MONGO_DETAILS = "mongodb+srv://seu_usuario:sua_senha@cluster.mongodb.net/"
-client = AsyncIOMotorClient(MONGO_DETAILS)
-database = client.meu_banco
-collection = database.usuarios
+class ProdutoSchema(BaseModel):
+    id_produto: Optional[str] = None
+    nome: str
+    descricao: Optional[str] = ""
+    preco: float = Field(gt=0)
+    estoque: int = Field(ge=0)
+    categoria: str
+    detalhes: Dict[str, Any] = {}
+
 
 class UsuarioSchema(BaseModel):
+    id_cliente: Optional[str] = None
     nome: str
-    email: str
-    idade: int
-
-@app.post("/db/usuarios")
-async def inserir_usuario(usuario: UsuarioSchema):
-    # Insere diretamente no MongoDB
-    resultado = await collection.insert_one(usuario.dict())
-    if resultado.inserted_id:
-        return {"status": "sucesso", "id": str(resultado.inserted_id)}
-    raise HTTPException(status_code=500, detail="Falha ao inserir no MongoDB")
+    email: Optional[str] = ""
+    cpf: str
+    senha: str

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Home\\OneDrive\\Área de Trabalho\\game-store\\projeto-loja-de-jogos\\backend-cs\\BackendCs.csproj": {}
+    "C:\\Users\\Rodrigo\\Documents\\projeto-bda\\backend-cs\\BackendCs.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Home\\OneDrive\\Área de Trabalho\\game-store\\projeto-loja-de-jogos\\backend-cs\\BackendCs.csproj": {
+    "C:\\Users\\Rodrigo\\Documents\\projeto-bda\\backend-cs\\BackendCs.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Home\\OneDrive\\Área de Trabalho\\game-store\\projeto-loja-de-jogos\\backend-cs\\BackendCs.csproj",
+        "projectUniqueName": "C:\\Users\\Rodrigo\\Documents\\projeto-bda\\backend-cs\\BackendCs.csproj",
         "projectName": "BackendCs",
-        "projectPath": "C:\\Users\\Home\\OneDrive\\Área de Trabalho\\game-store\\projeto-loja-de-jogos\\backend-cs\\BackendCs.csproj",
-        "packagesPath": "C:\\Users\\Home\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Home\\OneDrive\\Área de Trabalho\\game-store\\projeto-loja-de-jogos\\backend-cs\\obj\\",
+        "projectPath": "C:\\Users\\Rodrigo\\Documents\\projeto-bda\\backend-cs\\BackendCs.csproj",
+        "packagesPath": "C:\\Users\\Rodrigo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Rodrigo\\Documents\\projeto-bda\\backend-cs\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Home\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Rodrigo\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -70,7 +70,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

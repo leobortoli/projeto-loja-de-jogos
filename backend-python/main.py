@@ -1,86 +1,92 @@
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
-from motor.motor_asyncio import AsyncIOMotorClient
-from bson import ObjectId
-from typing import Dict, Any, List, Optional
-import os
+from typing import Optional
+from fastapi import FastAPI, HTTPException, Query
+import Loja_db
+from UsuarioSchema import ProdutoSchema, UsuarioSchema
 
-app = FastAPI()
+app = FastAPI(title="API Loja de Games")
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
-client = AsyncIOMotorClient(MONGO_URI)
-db = client["loja_games"]
-collection_produtos = db["produtos"]
 
-# Auxiliar para converter o ObjectId do Mongo para string no JSON
-def produto_helper(produto) -> dict:
-    return {
-        "id": str(produto["_id"]),
-        "nome": produto["nome"],
-        "preco": produto["preco"],
-        "estoque": produto["estoque"],
-        "categoria": produto["categoria"],
-        "detalhes": produto.get("detalhes", {})
-    }
+@app.on_event("startup")
+def startup_event():
+    Loja_db.client.admin.command("ping")
+    Loja_db.cadastrar_produto(Loja_db.db)
 
-class ProdutoModel(BaseModel):
-    nome: str
-    preco: float = Field(..., gt=0)
-    estoque: int = Field(..., ge=0)
-    categoria: str
-    detalhes: Dict[str, Any] = {}
 
-# 1. INCLUIR
-@app.post("/api/produtos")
-async def incluir_produto(produto: ProdutoModel):
-    resultado = await collection_produtos.insert_one(produto.dict())
-    return {"status": "sucesso", "id": str(resultado.inserted_id)}
-
-# 2. LISTAR TODOS
 @app.get("/api/produtos")
-async def listar_produtos():
-    produtos = []
-    async for prod in collection_produtos.find():
-        produtos.append(produto_helper(prod))
-    return produtos
+def listar_produtos(
+    categoria: Optional[str] = Query(None),
+    plataforma: Optional[str] = Query(None),
+    tipo: Optional[str] = Query(None),
+    personagem: Optional[str] = Query(None),
+):
+    if plataforma:
+        return Loja_db.buscar_jogos_por_plataforma(Loja_db.db, plataforma)
+    if tipo:
+        return Loja_db.buscar_acessorios_por_tipo(Loja_db.db, tipo)
+    if personagem:
+        return Loja_db.buscar_action_figures_por_personagem(Loja_db.db, personagem)
+    return Loja_db.listar_todos_produtos(Loja_db.db, categoria)
 
-# 3. OBTER POR ID
-@app.get("/api/produtos/{id}")
-async def obter_produto(id: str):
-    if not ObjectId.is_valid(id):
-        raise HTTPException(status_code=400, detail="ID inválido")
-    
-    produto = await collection_produtos.find_one({"_id": ObjectId(id)})
+
+@app.get("/api/produtos/{id_ou_nome}")
+def obter_produto(id_ou_nome: str):
+    produto = Loja_db.buscar_produto_por_id_ou_nome(Loja_db.db, id_ou_nome)
     if not produto:
-        raise HTTPException(status_code=404, detail="Produto não encontrado")
-    
-    return produto_helper(produto)
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
+    return produto
 
-# 4. ALTERAR
-@app.put("/api/produtos/{id}")
-async def alterar_produto(id: str, produto: ProdutoModel):
-    if not ObjectId.is_valid(id):
-        raise HTTPException(status_code=400, detail="ID inválido")
-    
-    resultado = await collection_produtos.update_one(
-        {"_id": ObjectId(id)}, 
-        {"$set": produto.dict()}
-    )
-    
-    if resultado.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Produto não encontrado")
-    
-    return {"status": "sucesso", "mensagem": "Produto atualizado com sucesso"}
 
-# 5. EXCLUIR
-@app.delete("/api/produtos/{id}")
-async def excluir_produto(id: str):
-    if not ObjectId.is_valid(id):
-        raise HTTPException(status_code=400, detail="ID inválido")
-    
-    resultado = await collection_produtos.delete_one({"_id": ObjectId(id)})
-    
-    if resultado.deleted_count == 0:
-        raise HTTPException(status_code=404, detail="Produto não encontrado")
-        
-    return {"status": "sucesso", "mensagem": "Produto excluído com sucesso"}
+@app.post("/api/produtos", status_code=201)
+def criar_produto(produto: ProdutoSchema):
+    dados = {
+        "nome": produto.nome.strip(),
+        "descricao": produto.descricao or "",
+        "preco": produto.preco,
+        "estoque": produto.estoque,
+        "categoria": produto.categoria.strip().lower(),
+        "detalhes": produto.detalhes,
+    }
+    return Loja_db.inserir_novo_produto(Loja_db.db, dados)
+
+
+@app.put("/api/produtos/{id_ou_nome}")
+def atualizar_produto(id_ou_nome: str, produto: ProdutoSchema):
+    dados = {
+        "nome": produto.nome.strip(),
+        "descricao": produto.descricao or "",
+        "preco": produto.preco,
+        "estoque": produto.estoque,
+        "categoria": produto.categoria.strip().lower(),
+        "detalhes": produto.detalhes,
+    }
+    if not Loja_db.atualizar_produto_completo(Loja_db.db, id_ou_nome, dados):
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
+    return {"mensagem": "Produto atualizado com sucesso."}
+
+
+@app.patch("/api/produtos/{id_ou_nome}/estoque")
+def atualizar_estoque(id_ou_nome: str, novo_estoque: int = Query(..., ge=0)):
+    if not Loja_db.atualizar_estoque(Loja_db.db, id_ou_nome, novo_estoque):
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
+    return {"mensagem": f"Estoque atualizado para {novo_estoque}."}
+
+
+@app.patch("/api/produtos/{id_ou_nome}/preco")
+def atualizar_preco(id_ou_nome: str, novo_preco: float = Query(..., gt=0)):
+    if not Loja_db.atualizar_preco(Loja_db.db, id_ou_nome, novo_preco):
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
+    return {"mensagem": f"Preço atualizado para R$ {novo_preco:.2f}."}
+
+
+@app.delete("/api/produtos/{id_ou_nome}")
+def deletar_produto(id_ou_nome: str):
+    if not Loja_db.deletar_produto(Loja_db.db, id_ou_nome):
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
+    return {"mensagem": "Produto deletado com sucesso."}
+
+
+@app.post("/db/usuarios", status_code=201)
+def criar_usuario(usuario: UsuarioSchema):
+    dados = usuario.model_dump(exclude={"id_cliente"})
+    id_gerado = Loja_db.inserir_usuario(Loja_db.db, dados)
+    return {"id_cliente": id_gerado, "mensagem": "Usuário salvo com sucesso."}
