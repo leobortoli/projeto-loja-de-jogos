@@ -113,13 +113,11 @@ export default function App() {
       if (idReal) {
         try {
           const respPatch = await fetch(
-            `http://localhost:5000/api/produtos/${encodeURIComponent(idReal)}/estoque`,
-            {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ estoque: novoEstoque }),
-            }
-          );
+`http://localhost:5000/api/produtos/${encodeURIComponent(idReal)}/estoque?novoEstoque=${novoEstoque}`,
+         {
+           method: 'PATCH',
+         }
+       );
 
           if (!respPatch.ok) {
             const { quantidade, ...dadosProduto } = item;
@@ -180,7 +178,7 @@ export default function App() {
 
   return (
     <div style={{ fontFamily: 'sans-serif', background: '#0f172a', color: '#f8fafc', minHeight: '100vh' }}>
-      {/* Navbar Superior */}
+      {/* Navbar */}
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 32px', background: '#1e293b', borderBottom: '1px solid #334155', flexWrap: 'wrap', gap: '12px' }}>
         <button
           onClick={() => setTelaAtual('loja')}
@@ -219,7 +217,7 @@ export default function App() {
         </button>
       </header>
 
-      {/* TELA 1: VITRINE DA LOJA */}
+      {/* TELA DE COMPRA */}
       {telaAtual === 'loja' && (
         <>
           {erroApi && (
@@ -287,7 +285,7 @@ export default function App() {
         </>
       )}
 
-      {/* TELA 2: CONFIRMAÇÃO DE COMPRA FINALIZADA */}
+      {/* TELA DE CONFIRMAÇÃO DE PEDIDO */}
       {telaAtual === 'confirmacao' && pedidoConfirmado && (
         <section style={{ maxWidth: '640px', margin: '40px auto', padding: '28px', background: '#1e293b', border: '1px solid #334155', borderRadius: '14px' }}>
           <div style={{ display: 'inline-block', padding: '6px 12px', background: '#065f46', color: '#a7f3d0', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 'bold', marginBottom: '12px' }}>
