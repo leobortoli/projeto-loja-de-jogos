@@ -2,7 +2,6 @@ import os
 from bson import ObjectId
 from pymongo import MongoClient
 
-
 def load_dotenv():
     """Carrega um arquivo .env simples sem depender de python-dotenv."""
     caminho = os.path.join(os.path.dirname(__file__), ".env")
@@ -15,7 +14,6 @@ def load_dotenv():
             if linha and not linha.startswith("#") and "=" in linha:
                 chave, valor = linha.split("=", 1)
                 os.environ.setdefault(chave.strip(), valor.strip().strip("'\""))
-
 
 load_dotenv()
 MONGO_URI = os.getenv("MONGO_URI")
